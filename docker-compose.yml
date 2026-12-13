@@ -6,7 +6,8 @@ services:
     environment:
       # Fill these from .env.example to use Supabase Postgres; without them the
       # backend uses an in-memory H2 database (data resets on restart).
-      SPRING_DATASOURCE_URL: ${SUPABASE_DB_URL:-}
+      # Falls back to in-memory H2 when SUPABASE_DB_URL is unset in your .env
+      SPRING_DATASOURCE_URL: ${SUPABASE_DB_URL:-jdbc:h2:mem:shieldher;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
       SUPABASE_URL: ${SUPABASE_URL:-}
       SUPABASE_DB_USERNAME: ${SUPABASE_DB_USERNAME:-postgres}
       SUPABASE_DB_PASSWORD: ${SUPABASE_DB_PASSWORD:-}
