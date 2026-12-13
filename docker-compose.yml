@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      # Fill these from .env.example to use Supabase Postgres; without them the
+      # backend uses an in-memory H2 database (data resets on restart).
+      SPRING_DATASOURCE_URL: ${SUPABASE_DB_URL:-}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_DB_USERNAME: ${SUPABASE_DB_USERNAME:-postgres}
+      SUPABASE_DB_PASSWORD: ${SUPABASE_DB_PASSWORD:-}
+      JWT_SECRET: ${JWT_SECRET:-shield-her-dev-secret-change-me-in-production-please}
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:-}
+        # Leave empty: nginx proxies /api to the backend container.
+        VITE_API_URL: ""
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

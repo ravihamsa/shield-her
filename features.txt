@@ -1,0 +1,52 @@
+SHIELD HER: Feature list
+1. Emergency SOS
+- Prominent emergency SOS button.
+- Confirmation and cancellation before activation.
+- Capture current location with user permission.
+- Generate an emergency message containing location details.
+- Open the phone's SMS or sharing interface.
+- Record SOS incidents locally.
+- Show clear status and error messages.
+2. Emergency contacts
+- Add trusted emergency contacts.
+- Edit contact details.
+- Delete contacts.
+- Store contacts on the device.
+- Access saved contacts during an emergency.
+3. Safety timer
+- Set a countdown for a journey or activity.
+- Cancel the timer.
+- Receive an alert when the timer expires, where supported.
+- Preserve timer information across page refreshes.
+- Provide clear warnings about background limitations.
+4. Voice SOS
+- Activate voice recognition while the website is open, on supported browsers.
+- Configure or use a voice trigger.
+- Display microphone and listening status.
+- Provide a manual SOS alternative.
+- Handle microphone permissions and recognition errors.
+5. Incident history
+- View previous SOS events.
+- View safety timer events.
+- See dates, times and incident statuses.
+- Open individual incident details.
+- Delete individual history records.
+6. Offline support
+- Installable PWA experience.
+- Service-worker-based caching.
+- Access supported app features without an internet connection.
+- Store important information locally using IndexedDB.
+- Queue eligible actions for later synchronization.
+7. Privacy and security
+- Local storage for sensitive information.
+- Clear permission requests.
+- User control over saved contacts and incident history.
+- Privacy-focused data handling.
+- No false claims that emergency messages have been delivered.
+8. User experience and accessibility
+- Mobile-first responsive interface.
+- Desktop and tablet compatibility.
+- Accessible buttons and labels.
+- Clear error, loading and success states.
+- Easy navigation and readable typography.
+- Discreet interface options, where implemented.
