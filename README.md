@@ -29,7 +29,7 @@ React PWA (Vite, port 5173)
 
 ## Run locally
 
-Prereqs: Java 17+, Node 18+, Maven 3.9+.
+Prereqs: Java 25+, Node 18+, Maven 3.9+.
 
 ```bash
 # 1) Backend (terminal 1)
