@@ -24,7 +24,7 @@
     <dependency><groupId>org.springframework.security</groupId><artifactId>spring-security-crypto</artifactId></dependency>
 
     <!-- Supabase-hosted Postgres in production / when SUPABASE_DB_URL (jdbc:) is set -->
-    <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><scope>runtime</scope></dependency>
+    <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><version>42.7.12</version><scope>runtime</scope></dependency>
     <!-- Local dev fallback so the app runs with zero cloud credentials -->
     <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId><scope>runtime</scope></dependency>
 
