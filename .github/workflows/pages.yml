@@ -1,9 +1,11 @@
 name: Deploy frontend to GitHub Pages
 
 # GitHub Pages hosts ONLY the static React frontend. The Java backend must be
-# deployed separately (see render.yaml) and its public URL provided here as
-# the Actions variable VITE_API_URL (Settings > Secrets and variables >
-# Actions > Variables). VITE_SUPABASE_* variables are optional (frontend
+# deployed separately (see render.yaml). VITE_API_URL defaults below to the
+# Render service URL from render.yaml (https://shield-her-backend.onrender.com);
+# override it with the repo variable of the same name (Settings > Secrets and
+# variables > Actions > Variables) if Render assigned a different URL.
+# VITE_SUPABASE_* variables are optional (frontend
 # Supabase client status only; data goes through the Java backend).
 
 on:
@@ -40,7 +42,7 @@ jobs:
       - name: Build (GitHub Pages subpath /shield-her/)
         env:
           GITHUB_PAGES: 'true'
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://shield-her-backend.onrender.com' }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
         run: |

@@ -1,25 +1,42 @@
 # Render blueprint for the Java backend (GitHub Pages cannot run Java).
 # Import this repo at https://dashboard.render.com -> New -> Blueprint,
 # or create a Web Service manually with these settings. Fill the sync:false
-# values when prompted (or later in the service's Environment tab):
-#   SPRING_DATASOURCE_URL = jdbc:postgresql://aws-0-<region>.pooler.supabase.com:5432/postgres
+# values when prompted (or later in the service's Environment tab) with the
+# same values as your local .env.local:
+#   SPRING_DATASOURCE_URL = jdbc:postgresql://aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres
 #                           (Session Pooler - the direct db.<ref> host is IPv6-only)
 #   SUPABASE_DB_USERNAME  = postgres.<your-project-ref>
 #   SUPABASE_DB_PASSWORD  = <your Supabase database password>
 #   SUPABASE_URL          = https://<your-project-ref>.supabase.co
-# After it deploys, set GitHub repo variable VITE_API_URL=https://<your-render-service>.onrender.com
-# and re-run the "Deploy frontend to GitHub Pages" workflow.
+# The service URL will be https://shield-her-backend.onrender.com (from the
+# name below, unless Render appends a suffix because the name is taken - then
+# set the GitHub repo variable VITE_API_URL to the actual URL and re-run the
+# "Deploy frontend to GitHub Pages" workflow). The Pages workflow already
+# defaults VITE_API_URL to that URL.
+# NOTE: the free plan spins down after ~15 minutes idle; the first request
+# after that takes ~1 minute while Java starts.
 services:
   - type: web
     name: shield-her-backend
     runtime: docker
     plan: free
+    region: singapore
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /api/health
     envVars:
       - key: JWT_SECRET
         generateValue: true
+      # Stay within Render free 512 MB: cap heap, fewer DB connections
+      # through the Supabase pooler, fewer Tomcat threads.
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=70 -XX:+UseSerialGC -Djava.awt.headless=true
+      - key: HIKARI_MAXIMUM_POOL_SIZE
+        value: '5'
+      - key: HIKARI_MINIMUM_IDLE
+        value: '1'
+      - key: TOMCAT_MAX_THREADS
+        value: '30'
       - key: SPRING_DATASOURCE_URL
         sync: false
       - key: SUPABASE_DB_USERNAME
